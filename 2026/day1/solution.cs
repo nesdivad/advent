@@ -1,9 +1,8 @@
-string[] data = await File.ReadAllLinesAsync("input.txt");
-IEnumerable<int> parsedData = data.Select(int.Parse);
+IEnumerable<int> data = File.ReadLines("input.txt").Select(int.Parse);
 
 Dictionary<int, int> dict = [];
 
-foreach (var item in parsedData)
+foreach (var item in data)
 {
     if (dict.TryGetValue(item, out int value))
     {
